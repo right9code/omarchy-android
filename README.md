@@ -37,13 +37,42 @@ The repository root **is** the plugin folder. `manifest.json` declares the plugi
 omarchy plugin add https://github.com/right9code/omarchy-android.git --enable
 ```
 
-- Interactive: `omarchy plugin add https://github.com/right9code/omarchy-android.git` asks to confirm and enable.
+Run this **interactively in a terminal** (normally without `--yes`). Omarchy's plugin installer detects that the manifest is a `bar-widget` and asks where to place the icon, using the same section chooser as every other Omarchy bar widget:
+
+```text
+Place right9code.android in which bar section?
+  left
+  centerBegin
+  center
+  centerEnd
+  right
+  tray
+```
+
+Pick any section with the arrow keys and Enter. The default highlight is `right` from `barWidget.defaultSection` in `manifest.json`, but the plugin works in **right, tray, centerEnd, center, centerBegin, and left** (and on vertical bars).
+
 - The plugin is placed in `~/.config/omarchy/plugins/right9code.android/` with its git checkout.
-- If the Android icon does not appear on the bar after enabling, put it there manually:
+- `--yes` / non-interactive installs skip the confirmation and placement chooser and use the manifest default (`right`). To place it afterward:
+
+```bash
+# move an already-installed/placed widget
+omarchy bar move right9code.android --section tray
+omarchy bar move right9code.android --section centerEnd   # beside the clock
+omarchy bar move right9code.android --section center
+omarchy bar move right9code.android --section left
+
+# or place on enable
+omarchy plugin enable right9code.android --section tray
+omarchy plugin enable right9code.android --section centerEnd
+```
+
+- If the Android icon does not appear on the bar after enabling:
 
 ```bash
 omarchy bar put right9code.android --section right
 ```
+
+The bar's own drag-and-drop editor (right-click bar → edit) can also move the widget between sections.
 
 ### Update
 
