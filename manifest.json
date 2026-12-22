@@ -1,25 +1,36 @@
 {
   "schemaVersion": 1,
   "id": "right9code.android",
-  "name": "Android Suite",
-  "version": "1.0.0",
+  "name": "Android: phone control",
+  "version": "2.1.0",
   "author": "right9code",
   "license": "MIT",
-  "description": "Complete Android Suite: Virtual Webcam (v4l2loopback), Camera Switcher, Screen Mirroring, Audio, APK Sideload & File Sharing.",
+  "description": "Controls a connected Android phone from the bar: mirrors or screens it with scrcpy, browses files over adb, routes audio, turns the phone into a virtual webcam, and runs device tools. Works over USB, Wi-Fi or Tailscale. Needs adb and scrcpy; tailscale and v4l2loopback are optional.",
   "kinds": [
-    "bar-widget",
-    "service"
+    "bar-widget"
   ],
   "entryPoints": {
-    "barWidget": "Panel.qml",
-    "service": "Service.qml"
+    "barWidget": "Panel.qml"
   },
   "barWidget": {
-    "displayName": "Android Suite",
-    "description": "Android Webcam, Mirroring, and Device Manager.",
-    "category": "Hardware",
-    "aliases": ["android", "webcam", "scrcpy", "phone"],
+    "displayName": "Android",
+    "description": "Phone control: mirror, screenshot, files, audio, webcam and device tools over adb.",
+    "category": "Tools",
     "allowMultiple": false,
-    "defaultSection": "right"
+    "defaultSection": "right",
+    "defaults": {
+      "refreshIntervalSec": 5
+    },
+    "schema": [
+      {
+        "key": "refreshIntervalSec",
+        "type": "integer",
+        "label": "Refresh interval (seconds)",
+        "min": 2,
+        "max": 60,
+        "step": 1,
+        "defaultValue": 5
+      }
+    ]
   }
 }
